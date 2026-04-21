@@ -149,7 +149,9 @@ public final class ApolloStore: Sendable {
           withKey: CacheReference.rootCacheReference(for: Operation.operationType).key,
           variables: operation.__variables,
           accumulator: zip(
-            DataDictMapper(),
+            // Wave customization: allow missing values for optional fields while
+            // still failing on missing required fields.
+            DataDictMapper(handleMissingValues: .allowForOptionalFields),
             GraphQLDependencyTracker()
           )
         )
