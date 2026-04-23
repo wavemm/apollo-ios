@@ -1,11 +1,34 @@
 import Foundation
-#if !COCOAPODS
 import Apollo
-#endif
 
 public struct DatabaseRow {
   let cacheKey: CacheKey
   let storedInfo: String
+
+  public init(cacheKey: CacheKey, storedInfo: String) {
+    self.cacheKey = cacheKey
+    self.storedInfo = storedInfo
+  }
+}
+
+public enum SQLiteError: Error, CustomStringConvertible {
+  case execution(message: String, resultCode: Int32)
+  case open(path: String, resultCode: Int32)
+  case prepare(message: String, resultCode: Int32)
+  case step(message: String, resultCode: Int32)
+  
+  public var description: String {
+    switch self {
+    case .execution(let message, _):
+      return message
+    case .open(let path, _):
+      return "Failed to open SQLite database connection at path: \(path)"
+    case .prepare(let message, _):
+      return message
+    case .step(let message, _):
+      return message
+    }
+  }
 }
 
 public protocol SQLiteDatabase {

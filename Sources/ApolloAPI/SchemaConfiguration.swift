@@ -2,7 +2,7 @@
 ///
 /// A ``SchemaConfiguration`` provides an entry point for customizing the cache key resolution
 /// for the types in the schema, which is used by `NormalizedCache` mechanisms.
-public protocol SchemaConfiguration {
+public protocol SchemaConfiguration: Sendable {
   /// The entry point for configuring the cache key resolution
   /// for the types in the schema, which is used by `NormalizedCache` mechanisms.
   ///
@@ -39,5 +39,4 @@ public protocol SchemaConfiguration {
   ///     Represented as a ``ObjectData`` dictionary.
   /// - Returns: A ``CacheKeyInfo`` describing the computed cache key for the response object.
   static func cacheKeyInfo(for type: Object, object: ObjectData) -> CacheKeyInfo?
-
 }

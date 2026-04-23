@@ -90,7 +90,7 @@
 /// # See Also
 /// [GraphQLSpec - Input Values - Null Value](http://spec.graphql.org/October2021/#sec-Null-Value)
 @dynamicMemberLookup
-public enum GraphQLNullable<Wrapped> {
+public enum GraphQLNullable<Wrapped: Sendable>: Sendable {
 
   /// The absence of a value.
   /// Functionally equivalent to `nil`.
@@ -212,7 +212,9 @@ public protocol _InitializableByDictionaryLiteralElements: ExpressibleByDictiona
 
 extension Dictionary: _InitializableByDictionaryLiteralElements {
   @inlinable public init(_ elements: [(Key, Value)]) {
-    self.init(uniqueKeysWithValues: elements)
+    self.init(elements) { current, new in
+      return current
+    }
   }
 }
 
